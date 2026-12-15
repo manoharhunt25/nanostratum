@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Secrets: database connection string and JWT secret
+config/.enviro
+.env
+.env.*
+
+# Old local upload folders (uploads are stored in MongoDB now)
+uploads*/
+storage*/
+seed-accounts.local.txt
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.log

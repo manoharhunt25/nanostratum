@@ -1,0 +1,25 @@
+# Render blueprint for the API server (https://render.com/docs/blueprint-spec).
+# In Render: New + → Blueprint → pick this repository.
+services:
+  - type: web
+    name: nanostratum-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm ci
+    # Uploads live in MongoDB. Store any missing demo-design files (a no-op
+    # once they exist), then start the server.
+    startCommand: node scripts/seed.js --assets-only && node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Your MongoDB Atlas connection string (entered in Render, never committed)
+      - key: MONGO_URI
+        sync: false
+      # Render generates a random secret for signing login tokens
+      - key: JWT_SECRET
+        generateValue: true
+      # The website's address on Vercel, e.g. https://nanostratum.vercel.app
+      - key: CLIENT_ORIGIN
+        sync: false
