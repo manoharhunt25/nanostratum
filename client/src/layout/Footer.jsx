@@ -7,7 +7,7 @@ export default function Footer() {
     <Box as="footer" bg="black" color="ink.300" borderTop="4px solid" borderColor="brand.500" mt={16}>
       <SimpleGrid maxW="1280px" mx="auto" px={{ base: 4, md: 5 }} py={10} columns={{ base: 1, md: 3 }} spacing={8}>
         <Stack spacing={3}>
-          <Logo size={34} />
+          <Logo size={34} tagline={false} />
           <Text fontSize="sm" maxW="320px">
             One marketplace for 3D printed construction: designs from architects, printing from contractors, mixes from suppliers.
           </Text>
@@ -26,14 +26,6 @@ export default function Footer() {
           <Text>Cost, material and CO2 figures in the build planner are estimates, not quotes.</Text>
         </Stack>
       </SimpleGrid>
-      <Box borderTop="1px solid" borderColor="whiteAlpha.200">
-        <Text maxW="1280px" mx="auto" px={{ base: 4, md: 5 }} py={4} fontSize="xs" letterSpacing="0.2em" textTransform="uppercase" color="ink.300">
-          A product of{" "}
-          <Text as="span" color="brand.500" fontWeight="700">
-            M7 Foundry
-          </Text>
-        </Text>
-      </Box>
     </Box>
   );
 }

@@ -89,7 +89,7 @@ export default function Navbar() {
           onClick={menu.onOpen}
         />
         <Flex as={RouterLink} to="/" align="center" gap={3} flexShrink={0} aria-label="Nanostratum home">
-          <Logo size={34} nameDisplay={{ base: "none", sm: "block" }} />
+          <Logo size={34} />
         </Flex>
 
         <HStack spacing={1} ml={4} display={{ base: "none", lg: "flex" }}>
