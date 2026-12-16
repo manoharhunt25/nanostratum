@@ -2,8 +2,13 @@ const mongoose = require("mongoose");
 require("colors");
 
 // Host dashboards make it easy to paste the connection string with a stray
-// space, newline or quotes around it; strip those before connecting.
-const cleanUri = (v) => (v || "").trim().replace(/^["']|["']$/g, "").trim();
+// space, newline, quotes or the "MONGO_URI=" name in front; strip those.
+const cleanUri = (v) =>
+  (v || "")
+    .trim()
+    .replace(/^MONGO_URI\s*=\s*/i, "") // a whole ".enviro" line pasted as the value
+    .replace(/^["']|["']$/g, "")
+    .trim();
 
 const connectDB = async () => {
   const uri = cleanUri(process.env.MONGO_URI);
