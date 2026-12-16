@@ -3,12 +3,19 @@ require("colors");
 
 // Host dashboards make it easy to paste the connection string with a stray
 // space, newline, quotes or the "MONGO_URI=" name in front; strip those.
-const cleanUri = (v) =>
-  (v || "")
+const cleanUri = (v) => {
+  const uri = (v || "")
+    .replace(/[\u200B-\u200D\u2060\uFEFF\u00A0]/g, "") // invisible characters from copy-paste
     .trim()
     .replace(/^MONGO_URI\s*=\s*/i, "") // a whole ".enviro" line pasted as the value
-    .replace(/^["']|["']$/g, "")
+    .replace(/^["'\u201C\u201D]|["'\u201C\u201D]$/g, "")
     .trim();
+  if (uri && !/^mongodb(\+srv)?:\/\//.test(uri)) {
+    // Shows only the start and length, never the password, to help fix the setting
+    console.error(`MONGO_URI looks wrong: starts with "${uri.slice(0, 6)}", ${uri.length} characters`);
+  }
+  return uri;
+};
 
 const connectDB = async () => {
   const uri = cleanUri(process.env.MONGO_URI);
