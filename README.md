@@ -18,7 +18,7 @@ The **messaging** module started as my team's university capstone work. That ori
 
 | View in 3D | Build planner |
 |---|---|
-| ![3D massing model with print-progress slider and printer gantry](docs/screenshots/design-3d.jpg) | ![Build planner with itemised cost, concrete, print time and CO2](docs/screenshots/build-planner.jpg) |
+| ![3D model with its own plan shape and roof, print-progress slider and printer gantry](docs/screenshots/design-3d.jpg) | ![Build planner with itemised cost, concrete, print time and CO2](docs/screenshots/build-planner.jpg) |
 
 | Architect dashboard | Messaging with a design attached |
 |---|---|
