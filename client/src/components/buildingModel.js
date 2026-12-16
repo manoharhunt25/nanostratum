@@ -10,6 +10,8 @@ export const STORY_H = 3;
 export const LAYERS_PER_STORY = 12;
 export const LAYER_H = STORY_H / LAYERS_PER_STORY;
 export const WALL_T = 0.35;
+// Clear balcony railing, shared by every model
+const RAIL_GLASS = new THREE.MeshStandardMaterial({ color: 0xcfe0ea, transparent: true, opacity: 0.35, roughness: 0.1 });
 
 // ---------- small helpers ----------
 
@@ -465,7 +467,7 @@ export function buildBuilding(design, opts, mats, sliceY) {
     const taken = st === 0 ? used.slice() : plan === "twin" ? doorFrames.map((f) => f.k) : [];
     for (let i = 0; i < perStory; i++) {
       const target = Math.round(s0 + ((i + 1) * N) / (perStory + 1)) % N;
-      const k = nearestClear(target, winW / 2 + 0.15, (kk) => taken.every((u) => arcDist(u, kk) >= (st === 0 ? 1.6 : 1.5)) && arcDist(kk, target) < N * ds / (perStory + 1) / 2);
+      const k = nearestClear(target, winW / 2 + 0.15, (kk) => taken.every((u) => arcDist(u, kk) >= (st === 0 ? 1.6 : plan === "twin" ? 2.4 : 1.5)) && arcDist(kk, target) < N * ds / (perStory + 1) / 2);
       if (k < 0) continue;
       taken.push(k);
       group.add(placeOn(box(winW, 1.0, WALL_T + 0.06, mats.glass, 0, winY, 0), frameAt(loop, k)));
@@ -480,7 +482,10 @@ export function buildBuilding(design, opts, mats, sliceY) {
       doorFrames.slice(0, 2).forEach((f) => {
         group.add(placeOn(box(1.0, Math.min(2.1, sliceY - y), WALL_T + 0.08, mats.glass, 0, y + Math.min(2.1, sliceY - y) / 2, 0), f));
         group.add(placeOn(box(2.8, 0.15, 1.3, mats.inner, 0, y + 0.05, 0), f, 0.75));
-        if (sliceY > y + 1) group.add(placeOn(box(2.8, 0.95, 0.05, mats.glass, 0, y + 0.6, 0), f, 1.38));
+        if (sliceY > y + 1) {
+          group.add(placeOn(box(2.8, 0.85, 0.04, RAIL_GLASS, 0, y + 0.55, 0), f, 1.38));
+          group.add(placeOn(box(2.8, 0.06, 0.08, mats.inner, 0, y + 1.0, 0), f, 1.38));
+        }
       });
     }
   }

@@ -40,66 +40,10 @@ if (!ASSETS_ONLY && !ADD_REPORTS && !process.argv.includes("--reset")) {
 }
 
 // ---------------------------------------------------------------- images ----
-const PALETTES = [
-  { sky1: "#FFE9A8", sky2: "#FFF8E6", wall: "#B8B2A7", band: "#A39C90", roof: "#2B2B2B" },
-  { sky1: "#CFE3F2", sky2: "#F2F7FB", wall: "#C9C2B6", band: "#B3AC9F", roof: "#1F1F1F" },
-  { sky1: "#F7D9B5", sky2: "#FCF1E4", wall: "#BDB5A9", band: "#A8A094", roof: "#333333" },
-];
-
-// A stylised printed building: layered concrete bands, openings and the printer gantry
-function exteriorSvg(seed, { stories = 1, wide = 1 }) {
-  const p = PALETTES[seed % PALETTES.length];
-  const W = 800, H = 500, ground = 410;
-  const bw = 300 + wide * 140, bh = 110 + stories * 70;
-  const x0 = (W - bw) / 2, y0 = ground - bh;
-  let bands = "";
-  for (let y = y0; y < ground; y += 9) {
-    bands += `<path d="M${x0} ${y + 4} Q${x0 + bw / 4} ${y + 1} ${x0 + bw / 2} ${y + 4} T${x0 + bw} ${y + 4}" stroke="${p.band}" stroke-width="2" fill="none" opacity="0.55"/>`;
-  }
-  let windows = "";
-  const cols = 2 + wide;
-  for (let s = 0; s < stories; s++) {
-    for (let c = 0; c < cols; c++) {
-      const wx = x0 + 40 + c * ((bw - 80) / cols) + 10;
-      const wy = y0 + 30 + s * 70;
-      const ww = (bw - 80) / cols - 40;
-      windows += `<rect x="${wx}" y="${wy}" width="${ww}" height="38" rx="19" fill="#2E3A44" opacity="0.85"/>`;
-    }
-  }
-  const door = `<rect x="${x0 + bw / 2 - 24}" y="${ground - 78}" width="48" height="78" rx="24" fill="#3B2F26"/>`;
-  const gantry = `<g stroke="#FFC500" stroke-width="10" fill="none" stroke-linecap="square">
-    <path d="M${x0 - 40} ${ground} V${y0 - 60} H${x0 + bw + 40} V${ground}"/></g>
-    <rect x="${x0 + bw * 0.62}" y="${y0 - 70}" width="46" height="26" fill="#111"/>
-    <rect x="${x0 + bw * 0.62 + 18}" y="${y0 - 44}" width="10" height="${30}" fill="#555"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky1}"/><stop offset="1" stop-color="${p.sky2}"/></linearGradient></defs>
-  <rect width="${W}" height="${H}" fill="url(#sky)"/>
-  <circle cx="${120 + (seed * 97) % 560}" cy="90" r="38" fill="#FFF3C4" opacity="0.9"/>
-  <rect y="${ground}" width="${W}" height="${H - ground}" fill="#D9CFBF"/>
-  <rect x="${x0}" y="${y0}" width="${bw}" height="${bh}" rx="28" fill="${p.wall}"/>
-  ${bands}${windows}${door}
-  <rect x="${x0 - 6}" y="${y0 - 8}" width="${bw + 12}" height="12" rx="6" fill="${p.roof}"/>
-  ${gantry}
-</svg>`;
-}
-
-// A simple floor plan drawing in blueprint style
-function planSvg(seed, { rooms = 3 }) {
-  const W = 800, H = 500;
-  let walls = `<rect x="120" y="80" width="560" height="340" fill="none" stroke="#FFFFFF" stroke-width="8" rx="30"/>`;
-  for (let i = 1; i < rooms; i++) {
-    const x = 120 + (560 / rooms) * i;
-    walls += `<line x1="${x}" y1="80" x2="${x}" y2="${i % 2 ? 300 : 420}" stroke="#FFFFFF" stroke-width="5"/>`;
-  }
-  walls += `<line x1="120" y1="300" x2="${120 + 560 / rooms}" y2="300" stroke="#FFFFFF" stroke-width="5"/>`;
-  let grid = "";
-  for (let x = 0; x <= W; x += 40) grid += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#2F5D8A" stroke-width="1"/>`;
-  for (let y = 0; y <= H; y += 40) grid += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#2F5D8A" stroke-width="1"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-  <rect width="${W}" height="${H}" fill="#1B4A7A"/>${grid}${walls}
-  <text x="400" y="470" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">FLOOR PLAN — NOT FOR CONSTRUCTION</text>
-</svg>`;
-}
+// Each demo design has two pictures rendered from its own 3D model: finished,
+// and part-way through printing. They are made by client/src/dev/renderCovers.js.
+const IMAGE_DIR = path.join(__dirname, "seed-images");
+const imageNames = (slug) => [`seed-${slug}-1.jpg`, `seed-${slug}-2.jpg`];
 
 // ------------------------------------------------------------ demo files ----
 const gcode = (title, layers) =>
@@ -173,15 +117,14 @@ async function writeSeedAssets(i, d, onlyMissing = false) {
   const gname = `seed-${slug}.gcode`;
   const pname = `seed-${slug}.pdf`;
   const assets = [
-    [fileStore.IMAGES, `seed-${slug}-1.svg`, exteriorSvg(i, d), "image/svg+xml"],
-    [fileStore.IMAGES, `seed-${slug}-2.svg`, planSvg(i, d), "image/svg+xml"],
+    ...imageNames(slug).map((n) => [fileStore.IMAGES, n, fs.readFileSync(path.join(IMAGE_DIR, n)), "image/jpeg"]),
     [fileStore.DESIGN_FILES, gname, gcode(d.title, 6 + d.stories * 4), fileStore.fileType(".gcode")],
     [fileStore.DESIGN_FILES, pname, planPdf(d.title), fileStore.fileType(".pdf")],
   ];
   const sizes = {};
   let written = 0;
   for (const [bucketName, name, content, type] of assets) {
-    const buffer = Buffer.from(content);
+    const buffer = Buffer.isBuffer(content) ? content : Buffer.from(content);
     sizes[name] = buffer.length;
     if (onlyMissing && (await fileStore.exists(bucketName, name))) continue;
     await fileStore.put(bucketName, name, buffer, type);
@@ -253,6 +196,15 @@ if (ASSETS_ONLY) {
       formed += r.modifiedCount;
     }
     if (formed) console.log(`Demo designs: set the 3D form on ${formed}.`);
+    // Swap the old drawn pictures for the rendered ones
+    let pictured = 0;
+    for (const d of DESIGNS) {
+      const slug = slugOf(d.title);
+      const old = [`/uploads/images/seed-${slug}-1.svg`, `/uploads/images/seed-${slug}-2.svg`];
+      const r = await Design.updateMany({ images: old }, { $set: { images: imageNames(slug).map((n) => `/uploads/images/${n}`) } });
+      pictured += r.modifiedCount;
+    }
+    if (pictured) console.log(`Demo designs: rendered pictures set on ${pictured}.`);
     await mongoose.disconnect();
   })().catch((e) => {
     console.error(e);
@@ -290,7 +242,7 @@ if (ASSETS_ONLY) {
         specs: d.specs,
         tags: d.tags,
         customizable: d.customizable,
-        images: [`/uploads/images/seed-${slug}-1.svg`, `/uploads/images/seed-${slug}-2.svg`],
+        images: imageNames(slug).map((n) => `/uploads/images/${n}`),
         files: [
           { name: `${slug}-walls.gcode`, kind: "gcode", storedAs: gname, size: sizes[gname] },
           { name: `${slug}-floor-plan.pdf`, kind: "blueprint", storedAs: pname, size: sizes[pname] },
