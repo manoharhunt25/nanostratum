@@ -147,15 +147,15 @@ const PEOPLE = [
 ];
 
 const DESIGNS = [
-  { by: "maya", title: "Horizon 2BR Printed Home", category: "residential", price: 2400, summary: "A bright two-bedroom home with flowing printed walls.", specs: { areaSqFt: 1050, bedrooms: 2, bathrooms: 1, stories: 1, printTimeHours: 48, concreteCubicYards: 38 }, tags: ["family", "starter home", "single story"], customizable: ["Window placement", "Kitchen layout", "Exterior finish"], wide: 1, stories: 1, rooms: 3 },
-  { by: "maya", title: "Arc Studio ADU", category: "adu", price: 950, summary: "A backyard studio with a curved façade and a full bath.", specs: { areaSqFt: 420, bedrooms: 1, bathrooms: 1, stories: 1, printTimeHours: 22, concreteCubicYards: 14 }, tags: ["backyard", "rental", "compact"], customizable: ["Entry side", "Loft option"], wide: 0, stories: 1, rooms: 2 },
-  { by: "daniel", title: "Canyon Courtyard House", category: "residential", price: 4200, summary: "Three bedrooms wrapped around a shaded central courtyard.", specs: { areaSqFt: 1850, bedrooms: 3, bathrooms: 2, stories: 1, printTimeHours: 80, concreteCubicYards: 62 }, tags: ["courtyard", "family", "desert"], customizable: ["Courtyard size", "Garage add-on", "Roof style"], wide: 2, stories: 1, rooms: 4 },
-  { by: "daniel", title: "Duplex Twin Terrace", category: "residential", price: 5500, summary: "Two mirrored 2-bedroom units over two stories.", specs: { areaSqFt: 2400, bedrooms: 4, bathrooms: 3, stories: 2, printTimeHours: 120, concreteCubicYards: 88 }, tags: ["duplex", "investment", "two story"], customizable: ["Unit layout", "Balcony", "Stair position"], wide: 2, stories: 2, rooms: 4 },
-  { by: "daniel", title: "Corner Café Pavilion", category: "commercial", price: 3600, summary: "An open-plan café shell with a curved glazed corner.", specs: { areaSqFt: 1300, bedrooms: 0, bathrooms: 2, stories: 1, printTimeHours: 55, concreteCubicYards: 44 }, tags: ["retail", "food service"], customizable: ["Counter position", "Patio"], wide: 1, stories: 1, rooms: 2 },
-  { by: "priya", title: "Relief Shelter R1", category: "shelter", price: 180, summary: "A one-room emergency shelter printed in under ten hours.", specs: { areaSqFt: 210, bedrooms: 1, bathrooms: 0, stories: 1, printTimeHours: 9, concreteCubicYards: 6 }, tags: ["disaster relief", "rapid build"], customizable: ["Door side"], wide: 0, stories: 1, rooms: 1 },
-  { by: "priya", title: "Cove Barracks Module", category: "shelter", price: 1500, summary: "A four-bunk module that links into larger compounds.", specs: { areaSqFt: 640, bedrooms: 2, bathrooms: 1, stories: 1, printTimeHours: 30, concreteCubicYards: 21 }, tags: ["modular", "workforce housing"], customizable: ["Bunk count", "Link doors"], wide: 1, stories: 1, rooms: 3 },
+  { by: "maya", title: "Horizon 2BR Printed Home", form: { plan: "wave", roof: "flat" }, category: "residential", price: 2400, summary: "A bright two-bedroom home with flowing printed walls.", specs: { areaSqFt: 1050, bedrooms: 2, bathrooms: 1, stories: 1, printTimeHours: 48, concreteCubicYards: 38 }, tags: ["family", "starter home", "single story"], customizable: ["Window placement", "Kitchen layout", "Exterior finish"], wide: 1, stories: 1, rooms: 3 },
+  { by: "maya", title: "Arc Studio ADU", form: { plan: "arc", roof: "shed" }, category: "adu", price: 950, summary: "A backyard studio with a curved façade and a full bath.", specs: { areaSqFt: 420, bedrooms: 1, bathrooms: 1, stories: 1, printTimeHours: 22, concreteCubicYards: 14 }, tags: ["backyard", "rental", "compact"], customizable: ["Entry side", "Loft option"], wide: 0, stories: 1, rooms: 2 },
+  { by: "daniel", title: "Canyon Courtyard House", form: { plan: "courtyard", roof: "parapet" }, category: "residential", price: 4200, summary: "Three bedrooms wrapped around a shaded central courtyard.", specs: { areaSqFt: 1850, bedrooms: 3, bathrooms: 2, stories: 1, printTimeHours: 80, concreteCubicYards: 62 }, tags: ["courtyard", "family", "desert"], customizable: ["Courtyard size", "Garage add-on", "Roof style"], wide: 2, stories: 1, rooms: 4 },
+  { by: "daniel", title: "Duplex Twin Terrace", form: { plan: "twin", roof: "gable" }, category: "residential", price: 5500, summary: "Two mirrored 2-bedroom units over two stories.", specs: { areaSqFt: 2400, bedrooms: 4, bathrooms: 3, stories: 2, printTimeHours: 120, concreteCubicYards: 88 }, tags: ["duplex", "investment", "two story"], customizable: ["Unit layout", "Balcony", "Stair position"], wide: 2, stories: 2, rooms: 4 },
+  { by: "daniel", title: "Corner Café Pavilion", form: { plan: "corner", roof: "flat" }, category: "commercial", price: 3600, summary: "An open-plan café shell with a curved glazed corner.", specs: { areaSqFt: 1300, bedrooms: 0, bathrooms: 2, stories: 1, printTimeHours: 55, concreteCubicYards: 44 }, tags: ["retail", "food service"], customizable: ["Counter position", "Patio"], wide: 1, stories: 1, rooms: 2 },
+  { by: "priya", title: "Relief Shelter R1", form: { plan: "round", roof: "dome" }, category: "shelter", price: 180, summary: "A one-room emergency shelter printed in under ten hours.", specs: { areaSqFt: 210, bedrooms: 1, bathrooms: 0, stories: 1, printTimeHours: 9, concreteCubicYards: 6 }, tags: ["disaster relief", "rapid build"], customizable: ["Door side"], wide: 0, stories: 1, rooms: 1 },
+  { by: "priya", title: "Cove Barracks Module", form: { plan: "long", roof: "vault" }, category: "shelter", price: 1500, summary: "A four-bunk module that links into larger compounds.", specs: { areaSqFt: 640, bedrooms: 2, bathrooms: 1, stories: 1, printTimeHours: 30, concreteCubicYards: 21 }, tags: ["modular", "workforce housing"], customizable: ["Bunk count", "Link doors"], wide: 1, stories: 1, rooms: 3 },
   { by: "priya", title: "Garden Wall & Planter Kit", category: "infrastructure", price: 220, summary: "Curved boundary walls with built-in planters, in 3 m segments.", specs: { areaSqFt: 0, bedrooms: 0, bathrooms: 0, stories: 1, printTimeHours: 6, concreteCubicYards: 4 }, tags: ["landscape", "wall", "planter"], customizable: ["Segment count", "Planter depth"], wide: 0, stories: 1, rooms: 2 },
-  { by: "maya", title: "Retail Kiosk K2", category: "commercial", price: 600, summary: "A compact kiosk for markets, parks and campuses.", specs: { areaSqFt: 180, bedrooms: 0, bathrooms: 0, stories: 1, printTimeHours: 8, concreteCubicYards: 5 }, tags: ["kiosk", "retail", "compact"], customizable: ["Service window side"], wide: 0, stories: 1, rooms: 1 },
+  { by: "maya", title: "Retail Kiosk K2", form: { plan: "hex", roof: "canopy" }, category: "commercial", price: 600, summary: "A compact kiosk for markets, parks and campuses.", specs: { areaSqFt: 180, bedrooms: 0, bathrooms: 0, stories: 1, printTimeHours: 8, concreteCubicYards: 5 }, tags: ["kiosk", "retail", "compact"], customizable: ["Service window side"], wide: 0, stories: 1, rooms: 1 },
 ];
 
 const describe = (d) =>
@@ -240,6 +240,19 @@ if (ASSETS_ONLY) {
     let written = 0;
     for (const [i, d] of DESIGNS.entries()) written += (await writeSeedAssets(i, d, true)).written;
     console.log(`Demo assets: stored ${written} missing file(s) for ${DESIGNS.length} designs.`);
+    // Give demo designs saved before plan/roof existed their 3D form
+    let formed = 0;
+    for (const d of DESIGNS) {
+      if (!d.form) continue;
+      const architect = await User.findOne({ email: `${d.by}@demo.nanostratum.example` }).select("_id");
+      if (!architect) continue;
+      const r = await Design.updateOne(
+        { title: d.title, architect: architect._id, $or: [{ "form.plan": { $exists: false } }, { "form.plan": "auto" }] },
+        { $set: { form: d.form } }
+      );
+      formed += r.modifiedCount;
+    }
+    if (formed) console.log(`Demo designs: set the 3D form on ${formed}.`);
     await mongoose.disconnect();
   })().catch((e) => {
     console.error(e);
@@ -272,6 +285,7 @@ if (ASSETS_ONLY) {
         description: describe(d),
         architect: users[d.by]._id,
         category: d.category,
+        form: d.form,
         price: d.price,
         specs: d.specs,
         tags: d.tags,

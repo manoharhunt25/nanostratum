@@ -30,6 +30,7 @@ import PageHeader from "../components/PageHeader";
 import { assetUrl } from "../config";
 import { api, errorMessage } from "../lib/api";
 import { CATEGORY_LABELS, fileSize } from "../lib/format";
+import { PLAN_OPTIONS, ROOF_OPTIONS, roofFits } from "../lib/buildingForms";
 
 const SPEC_FIELDS = [
   ["areaSqFt", "Area (sq ft)"],
@@ -45,6 +46,8 @@ const EMPTY = {
   summary: "",
   description: "",
   category: "residential",
+  plan: "auto",
+  roof: "auto",
   price: "",
   tags: "",
   customizable: "",
@@ -92,6 +95,8 @@ export default function DesignForm() {
           summary: data.summary || "",
           description: data.description || "",
           category: data.category,
+          plan: (data.form && data.form.plan) || "auto",
+          roof: (data.form && data.form.roof) || "auto",
           price: String(data.price),
           tags: (data.tags || []).join(", "),
           customizable: (data.customizable || []).join(", "),
@@ -119,7 +124,7 @@ export default function DesignForm() {
     setSaving(true);
     try {
       const body = new FormData();
-      for (const k of ["title", "summary", "description", "category", "price", "status"]) body.append(k, form[k]);
+      for (const k of ["title", "summary", "description", "category", "price", "status", "plan", "roof"]) body.append(k, form[k]);
       for (const [k] of SPEC_FIELDS) if (form.specs[k] !== "") body.append(k, form.specs[k]);
       const toList = (s) => JSON.stringify(s.split(",").map((x) => x.trim()).filter(Boolean));
       body.append("tags", toList(form.tags));
@@ -192,6 +197,29 @@ export default function DesignForm() {
           </Section>
 
           <Section title="Specifications">
+            {form.category !== "infrastructure" && (
+              <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} mb={4}>
+                <FormControl>
+                  <FormLabel fontSize="sm">Plan shape (3D model)</FormLabel>
+                  <Select value={form.plan} onChange={set("plan")}>
+                    {PLAN_OPTIONS.map(([v, l]) => (
+                      <option key={v} value={v}>{l}</option>
+                    ))}
+                  </Select>
+                </FormControl>
+                <FormControl>
+                  <FormLabel fontSize="sm">Roof (3D model)</FormLabel>
+                  <Select value={form.roof} onChange={set("roof")}>
+                    {ROOF_OPTIONS.map(([v, l]) => (
+                      <option key={v} value={v} disabled={v !== "auto" && form.plan !== "auto" && !roofFits(form.plan, v)}>
+                        {l}
+                      </option>
+                    ))}
+                  </Select>
+                  <FormHelperText>Automatic picks a shape and roof from the type and size.</FormHelperText>
+                </FormControl>
+              </SimpleGrid>
+            )}
             <SimpleGrid columns={{ base: 1, sm: 2, md: 3 }} spacing={4}>
               {SPEC_FIELDS.map(([k, label]) => (
                 <FormControl key={k}>

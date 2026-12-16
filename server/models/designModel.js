@@ -3,6 +3,9 @@ const { rateDesign } = require("../lib/buildModel");
 
 const CATEGORIES = ["residential", "commercial", "shelter", "adu", "infrastructure"];
 const FILE_KINDS = ["gcode", "blueprint", "model"];
+// Footprint and roof used for the 3D model; "auto" picks one from the category and size
+const PLANS = ["auto", "rounded", "box", "long", "wave", "arc", "lshape", "courtyard", "corner", "twin", "round", "hex"];
+const ROOFS = ["auto", "flat", "parapet", "shed", "gable", "vault", "dome", "canopy"];
 
 // Files buyers receive after purchase. Stored outside the public folder and
 // only served through the protected download route.
@@ -28,6 +31,10 @@ const designSchema = mongoose.Schema(
       stories: { type: Number, min: 1, default: 1 },
       printTimeHours: { type: Number, min: 0, default: 0 },
       concreteCubicYards: { type: Number, min: 0, default: 0 },
+    },
+    form: {
+      plan: { type: String, enum: PLANS, default: "auto" },
+      roof: { type: String, enum: ROOFS, default: "auto" },
     },
     customizable: [{ type: String, trim: true }],
     tags: [{ type: String, trim: true, lowercase: true }],
@@ -57,3 +64,5 @@ const Design = mongoose.model("Design", designSchema);
 module.exports = Design;
 module.exports.CATEGORIES = CATEGORIES;
 module.exports.FILE_KINDS = FILE_KINDS;
+module.exports.PLANS = PLANS;
+module.exports.ROOFS = ROOFS;

@@ -2,7 +2,7 @@ const path = require("path");
 const asyncHandler = require("express-async-handler");
 const mongoose = require("mongoose");
 const Design = require("../models/designModel");
-const { CATEGORIES, FILE_KINDS } = require("../models/designModel");
+const { CATEGORIES, FILE_KINDS, PLANS, ROOFS } = require("../models/designModel");
 const Order = require("../models/orderModel");
 const { removeImages, removeDesignFiles } = require("../middleware/upload");
 const fileStore = require("../config/fileStore");
@@ -72,6 +72,15 @@ const applyFields = (design, body, res) => {
       throw new Error(`${s} must be a number of 0 or more`);
     }
     design.specs[s] = v;
+  }
+  for (const [key, allowed] of [["plan", PLANS], ["roof", ROOFS]]) {
+    if (body[key] === undefined) continue;
+    if (!allowed.includes(body[key])) {
+      res.status(400);
+      throw new Error(`${key} must be one of: ${allowed.join(", ")}`);
+    }
+    if (!design.form) design.form = {};
+    design.form[key] = body[key];
   }
   if (body.tags !== undefined) design.tags = list(body.tags).slice(0, 12);
   if (body.customizable !== undefined) design.customizable = list(body.customizable).slice(0, 12);
