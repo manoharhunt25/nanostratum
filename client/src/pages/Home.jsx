@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Box, Button, Flex, Heading, HStack, SimpleGrid, Skeleton, Stack, Text } from "@chakra-ui/react";
+import { Box, Button, Flex, Heading, HStack, Image, SimpleGrid, Skeleton, Stack, Text } from "@chakra-ui/react";
 import { ArrowForwardIcon } from "@chakra-ui/icons";
 import { Link as RouterLink } from "react-router-dom";
 import DesignCard from "../components/DesignCard";
@@ -46,11 +46,17 @@ export default function Home() {
           left={{ base: "50%", lg: "72%" }}
           transform="translateX(-50%)"
           w={{ base: "180%", lg: "90%" }}
-          h={{ base: "18%", md: "30%", lg: "70%" }}
+          h={{ base: "18%", md: "30%" }}
+          display={{ base: "block", lg: "none" }}
           bg="brand.500"
           clipPath="polygon(50% 0, 100% 100%, 0 100%)"
           aria-hidden="true"
         />
+        {/* A design part-way through printing, rendered from its 3D model */}
+        <Box position="absolute" right={{ lg: "-2%", xl: "2%" }} bottom="0" h="100%" w={{ lg: "56%", xl: "52%" }} display={{ base: "none", lg: "block" }} aria-hidden="true">
+          <Box position="absolute" left="0" right="0" bottom="0" h="6px" bg="brand.500" />
+          <Image src="/hero-print.png" alt="" position="absolute" bottom="-4%" right="0" w="100%" maxH="112%" objectFit="contain" objectPosition="bottom right" />
+        </Box>
         <Flex position="relative" maxW="1280px" mx="auto" px={{ base: 4, md: 5 }} py={{ base: 16, md: 24 }} minH={{ md: "520px" }} align="center">
           <Box maxW="620px" pb={{ base: 24, lg: 0 }}>
             <Text color="brand.500" fontFamily="heading" fontWeight="700" letterSpacing="0.2em" fontSize="sm" mb={3}>

@@ -180,3 +180,62 @@ export async function preview(design, printing = false) {
   const blob = await renderOne(design, { printing });
   return URL.createObjectURL(blob);
 }
+
+// The home page hero: one design part-printed under the gantry, on a clear
+// background so it sits on the page's own colours. Saved as public/hero-print.png.
+export function renderHero(design, width = 1400, height = 1000) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(width, height);
+  renderer.setClearColor(0x000000, 0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8070, 1.5));
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.6);
+  sun.position.set(-16, 28, 18);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(4096, 4096);
+  sun.shadow.normalBias = 0.02;
+  Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 100 });
+  scene.add(sun);
+
+  const mats = {};
+  for (const [k, c] of Object.entries(COLORS)) mats[k] = new THREE.MeshStandardMaterial({ color: c, roughness: k === "glass" ? 0.15 : 0.9 });
+  mats.roof.side = THREE.DoubleSide;
+  const s = design.specs || {};
+  const opts = { addOns: [], windows: Math.max(1, (s.bedrooms || 0) * 2 + 2), doors: 1 + ((s.stories || 1) > 1 ? 1 : 0) };
+  const sliceY = Math.max(1, s.stories || 1) * STORY_H * 0.62;
+  const built = buildBuilding(design, opts, mats, sliceY);
+  const framed = new THREE.Group();
+  framed.add(built.group, buildGantry(built.w, built.d, built.height, built.top, sliceY, mats));
+  framed.traverse((o) => o.isMesh && ((o.castShadow = true), (o.receiveShadow = true)));
+  scene.add(framed);
+
+  // Concrete slab under the build, and a floor that only shows shadows
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(built.w + 4, 0.3, built.d + 4), new THREE.MeshStandardMaterial({ color: 0xd6cfc2, roughness: 1 }));
+  slab.position.y = -0.15;
+  slab.receiveShadow = true;
+  scene.add(slab);
+  const catcher = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: 0.3 }));
+  catcher.rotation.x = -Math.PI / 2;
+  catcher.position.y = -0.29;
+  catcher.receiveShadow = true;
+  scene.add(catcher);
+
+  const box = new THREE.Box3().setFromObject(framed);
+  const size = box.getSize(new THREE.Vector3());
+  const centre = box.getCenter(new THREE.Vector3());
+  const span = Math.max(size.x, size.z, size.y);
+  const camera = new THREE.PerspectiveCamera(30, width / height, 0.1, 400);
+  const dist = span * 2.05;
+  const az = 0.55;
+  const el = 0.42;
+  camera.position.set(centre.x + Math.sin(az) * Math.cos(el) * dist, centre.y + Math.sin(el) * dist, centre.z + Math.cos(az) * Math.cos(el) * dist);
+  camera.lookAt(centre.x, centre.y * 0.7, centre.z);
+  renderer.render(scene, camera);
+  return new Promise((resolve) => renderer.domElement.toBlob((b) => (renderer.dispose(), resolve(b)), "image/png"));
+}

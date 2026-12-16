@@ -26,6 +26,14 @@ export default function Footer() {
           <Text>Cost, material and CO2 figures in the build planner are estimates, not quotes.</Text>
         </Stack>
       </SimpleGrid>
+      <Box borderTop="1px solid" borderColor="whiteAlpha.200">
+        <Text maxW="1280px" mx="auto" px={{ base: 4, md: 5 }} py={4} fontSize="xs" letterSpacing="0.2em" textTransform="uppercase" color="ink.300">
+          A product of{" "}
+          <Text as="span" color="brand.500" fontWeight="700">
+            M7 Foundry
+          </Text>
+        </Text>
+      </Box>
     </Box>
   );
 }
